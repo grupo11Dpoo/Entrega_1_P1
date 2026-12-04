@@ -118,32 +118,36 @@ public class Administrador extends Usuario implements java.io.Serializable {
 	
     //Reportes
 	
-	public void reporteVentas() {
+	public void reporteVentas() { reporteVentas(System.out); }
+	public void reporteVentas(java.io.PrintStream salida) {
         if (cds == null) return;
         java.util.Map<clubDeportivoSeneca.modelo.ventas.Rubro, Integer> totales = new java.util.EnumMap<>(clubDeportivoSeneca.modelo.ventas.Rubro.class);
         for (clubDeportivoSeneca.modelo.ventas.VentaServiciosAdicionales venta : cds.getVentas()) {
             if (venta.isFinalizada()) totales.merge(venta.getRubro(), venta.getPrecioTotal(), Integer::sum);
         }
         for (clubDeportivoSeneca.modelo.ventas.Rubro rubro : clubDeportivoSeneca.modelo.ventas.Rubro.values())
-            System.out.println(rubro + ": $" + totales.getOrDefault(rubro, 0));
+            salida.println(rubro + ": $" + totales.getOrDefault(rubro, 0));
 	}
 	
-	public void reporteAsistencia() {
+	public void reporteAsistencia() { reporteAsistencia(System.out); }
+	public void reporteAsistencia(java.io.PrintStream salida) {
         if (cds == null) return;
         for (clubDeportivoSeneca.modelo.entrenamiento.Entrenamiento entrenamiento : cds.getEntrenamientos()) {
-            System.out.println("Entrenamiento " + entrenamiento.getFecha() + " - " + entrenamiento.getAsistencias().size() + " registros de asistencia");
+            salida.println("Entrenamiento " + entrenamiento.getFecha() + " - " + entrenamiento.getAsistencias().size() + " registros de asistencia");
         }
 	}
 	
-	public void reporteResultados() {
+	public void reporteResultados() { reporteResultados(System.out); }
+	public void reporteResultados(java.io.PrintStream salida) {
         if (cds == null) return;
-        cds.getPartidosInternos().forEach(p -> System.out.println(p.getFecha() + " | " + p.getEquipoLocal().getNombre() + " vs " + p.getEquipoVisitante().getNombre() + " | " + p.getMarcadorLocal() + "-" + p.getMarcadorVisitante()));
-        cds.getPartidosCompetencia().forEach(p -> System.out.println(p.getFecha() + " | " + p.getEquipoLocal().getNombre() + " vs " + p.getInstitucionRival() + " | " + p.getMarcadorLocal() + "-" + p.getMarcadorVisitante()));
+        cds.getPartidosInternos().forEach(p -> salida.println(p.getFecha() + " | " + p.getEquipoLocal().getNombre() + " vs " + p.getEquipoVisitante().getNombre() + " | " + p.getMarcadorLocal() + "-" + p.getMarcadorVisitante()));
+        cds.getPartidosCompetencia().forEach(p -> salida.println(p.getFecha() + " | " + p.getEquipoLocal().getNombre() + " vs " + p.getInstitucionRival() + " | " + p.getMarcadorLocal() + "-" + p.getMarcadorVisitante()));
 	}
 		
-	public void reporteRankings() {
+	public void reporteRankings() { reporteRankings(System.out); }
+	public void reporteRankings(java.io.PrintStream salida) {
         if (cds == null) return;
-        cds.getRankings().forEach(System.out::println);
+        cds.getRankings().forEach(salida::println);
 	}
 
 }
