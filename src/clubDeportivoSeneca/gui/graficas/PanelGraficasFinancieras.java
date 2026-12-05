@@ -10,7 +10,7 @@ import clubDeportivoSeneca.persistencia.ArchivoPlano;
 import clubDeportivoSeneca.sistema.ClubDeportivoSeneca;
 import clubDeportivoSeneca.servicio.estadisticas.EstadisticasFinancieras;
 
-public class PanelGraficasFinancieras {
+public class PanelGraficasFinancieras extends PanelBase {
 	private static final long serialVersionUID = 1L;
     private final JTextField fecha = new JTextField(LocalDate.now().minusDays(4).toString(),10);
     private final JComboBox<String> rubro = new JComboBox<>(new String[]{"Todos","TIENDA","CAFETERIA","MENSUALIDADES"});

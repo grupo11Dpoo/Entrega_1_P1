@@ -48,12 +48,13 @@ public class VentanaPrincipal extends JFrame implements ActionListener, ChangeLi
         pestanas.addTab("Partidos", new clubDeportivoSeneca.gui.partidos.PanelPartidosInternos(club, usuario, persistencia));
         pestanas.addTab("Competencias", new PanelPendiente(club, usuario, persistencia, "Competencias"));
         pestanas.addTab("Individuales", new PanelIndividuales(club, usuario, persistencia));
-        pestanas.addTab("Instalaciones", new PanelPendiente(club, usuario, persistencia, "Instalaciones"));
+        pestanas.addTab("Instalaciones", new clubDeportivoSeneca.gui.instalaciones.PanelInstalaciones(club, usuario, persistencia));
         pestanas.addTab("Entrenamientos", new PanelPendiente(club, usuario, persistencia, "Entrenamientos"));
-        pestanas.addTab("Turnos", new PanelPendiente(club, usuario, persistencia, "Turnos"));
-        pestanas.addTab("Inventario", new PanelPendiente(club, usuario, persistencia, "Inventario"));
-        pestanas.addTab("Ventas", new PanelPendiente(club, usuario, persistencia, "Ventas"));
-        pestanas.addTab("Consultas", new PanelPendiente(club, usuario, persistencia, "Consultas"));
+        pestanas.addTab("Turnos", new clubDeportivoSeneca.gui.turnos.PanelTurnos(club, usuario, persistencia));
+        pestanas.addTab("Inventario", new clubDeportivoSeneca.gui.inventario.PanelInventario(club, usuario, persistencia));
+        pestanas.addTab("Ventas", new clubDeportivoSeneca.gui.ventas.PanelVentas(club, usuario, persistencia));
+        pestanas.addTab("Consultas", new clubDeportivoSeneca.gui.consultas.PanelReportes(club, usuario, persistencia));
+        
         if (usuario instanceof Administrador) {
         	pestanas.addTab("Gráficas", new PanelGraficas(club, usuario, persistencia));
             pestanas.addTab("Finanzas", new clubDeportivoSeneca.gui.graficas.PanelGraficasFinancieras(club, usuario, persistencia));
