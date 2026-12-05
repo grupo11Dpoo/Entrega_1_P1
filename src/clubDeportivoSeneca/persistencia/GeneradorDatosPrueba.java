@@ -38,7 +38,9 @@ public final class GeneradorDatosPrueba {
             cafe.finalizar();club.registrarVenta(cafe);
         }
         var tenis=new clubDeportivoSeneca.modelo.deportes.Tenis("Tenis",4);
-        club.registrarInstalacion(new clubDeportivoSeneca.modelo.instalaciones.CanchaTenis("TEN-01",tenis));
+        var cancha = new clubDeportivoSeneca.modelo.instalaciones.CanchaTenis("TEN-01",tenis);
+        club.registrarInstalacion(cancha);
+        DatosPruebaEquipos.agregar(club, equipo, (Entrenador) club.consultarUsuario("entrenador"), cancha);
         new ArchivoPlano(destino).guardar(club);
         System.out.println("Ejemplo creado en " + destino.toAbsolutePath());
     }

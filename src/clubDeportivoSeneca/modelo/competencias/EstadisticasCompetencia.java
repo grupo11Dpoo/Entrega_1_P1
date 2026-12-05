@@ -156,7 +156,7 @@ public class EstadisticasCompetencia implements java.io.Serializable {
 		
 		Jugador jugador = estadFutbol.getJugador();
 		int total = getAmarillasAcumuladas(jugador);
-		int pendientes = total - amarillasConsumidas.get(jugador);
+		int pendientes = total - amarillasConsumidas.getOrDefault(jugador, 0);
 		boolean seSuspende = estadFutbol.getRojas() >= 1 || pendientes >= 2;
 		
 		if(seSuspende) {

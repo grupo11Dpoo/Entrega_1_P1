@@ -18,6 +18,7 @@ public class Ascun extends Circuito implements java.io.Serializable {
 			CategoriaEdad categoriaEdad, RequisitosInscripcionCircuito requisitosIncripcion) throws Exception {
 		
 		super(nombre, entidadOrganizadora, temporada, deporte, categoriaEdad, "Grupos + eliminación directa", requisitosIncripcion);
+		this.fases = new ArrayList<Fase>();
 	}
 
 	public List<Fase> getFase() {
