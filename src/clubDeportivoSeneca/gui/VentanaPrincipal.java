@@ -12,7 +12,7 @@ import javax.swing.JTabbedPane;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-import clubDeportivoSeneca.gui.graficas.PanelGraficaEjemplo;
+import clubDeportivoSeneca.gui.graficas.PanelGraficas;
 import clubDeportivoSeneca.modelo.usuario.Administrador;
 import clubDeportivoSeneca.modelo.usuario.Usuario;
 import clubDeportivoSeneca.persistencia.ArchivoPlano;
@@ -43,11 +43,11 @@ public class VentanaPrincipal extends JFrame implements ActionListener, ChangeLi
         setLayout(new BorderLayout());
 
         pestanas = new JTabbedPane();
-        pestanas.addTab("Usuarios", new PanelPendiente(club, usuario, persistencia, "Usuarios"));
+        pestanas.addTab("Usuarios", new PanelUsuarios(club, usuario, persistencia));
         pestanas.addTab("Equipos", new PanelPendiente(club, usuario, persistencia, "Equipos"));
         pestanas.addTab("Partidos", new PanelPendiente(club, usuario, persistencia, "Partidos"));
         pestanas.addTab("Competencias", new PanelPendiente(club, usuario, persistencia, "Competencias"));
-        pestanas.addTab("Individuales", new PanelPendiente(club, usuario, persistencia, "Individuales"));
+        pestanas.addTab("Individuales", new PanelIndividuales(club, usuario, persistencia));
         pestanas.addTab("Instalaciones", new PanelPendiente(club, usuario, persistencia, "Instalaciones"));
         pestanas.addTab("Entrenamientos", new PanelPendiente(club, usuario, persistencia, "Entrenamientos"));
         pestanas.addTab("Turnos", new PanelPendiente(club, usuario, persistencia, "Turnos"));
@@ -55,7 +55,7 @@ public class VentanaPrincipal extends JFrame implements ActionListener, ChangeLi
         pestanas.addTab("Ventas", new PanelPendiente(club, usuario, persistencia, "Ventas"));
         pestanas.addTab("Consultas", new PanelPendiente(club, usuario, persistencia, "Consultas"));
         if (usuario instanceof Administrador) {
-            pestanas.addTab("Gráficas", new PanelGraficaEjemplo(club, usuario, persistencia));
+        	pestanas.addTab("Gráficas", new PanelGraficas(club, usuario, persistencia));
             pestanas.addTab("Finanzas", new clubDeportivoSeneca.gui.graficas.PanelGraficasFinancieras(club, usuario, persistencia));
         }
        
