@@ -25,7 +25,7 @@ public class PanelGraficas extends PanelBase implements ChangeListener {
 
         subpestanas = new JTabbedPane();
         // Persona 1: cambiar por su panel de gráficas de equipo (resultados, estadísticas por jugador, asistencia)
-        subpestanas.addTab("Equipos", new PanelGraficaEquipo(club, usuario, persistencia));
+        subpestanas.addTab("Equipos", new clubDeportivoSeneca.gui.equipos.PanelGraficasEquipos(club, usuario, persistencia));
         // graficas de jugadores individuales
         subpestanas.addTab("Jugadores individuales", new PanelGraficaJugador(club, usuario, persistencia));
         // Persona 3: cambiar por su panel de ingresos y la gráfica complementaria
