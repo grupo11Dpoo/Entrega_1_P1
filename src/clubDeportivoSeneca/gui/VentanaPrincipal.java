@@ -44,8 +44,8 @@ public class VentanaPrincipal extends JFrame implements ActionListener, ChangeLi
 
         pestanas = new JTabbedPane();
         pestanas.addTab("Usuarios", new PanelUsuarios(club, usuario, persistencia));
-        pestanas.addTab("Equipos", new PanelPendiente(club, usuario, persistencia, "Equipos"));
-        pestanas.addTab("Partidos", new PanelPendiente(club, usuario, persistencia, "Partidos"));
+        pestanas.addTab("Equipos", new clubDeportivoSeneca.gui.equipos.PanelEquipos(club, usuario, persistencia));
+        pestanas.addTab("Partidos", new clubDeportivoSeneca.gui.partidos.PanelPartidosInternos(club, usuario, persistencia));
         pestanas.addTab("Competencias", new PanelPendiente(club, usuario, persistencia, "Competencias"));
         pestanas.addTab("Individuales", new PanelIndividuales(club, usuario, persistencia));
         pestanas.addTab("Instalaciones", new PanelPendiente(club, usuario, persistencia, "Instalaciones"));
