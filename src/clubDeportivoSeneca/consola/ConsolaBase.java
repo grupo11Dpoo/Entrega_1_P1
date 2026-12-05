@@ -95,24 +95,24 @@ public abstract class ConsolaBase {
         if (circuito instanceof Ascun ascun) {
             if (ascun.getFase().isEmpty()) ascun.crearFase(TipoFase.GRUPOS, "Fase de grupos");
             List<clubDeportivoSeneca.modelo.competencias.Fase> fases = ascun.getFase();
-            for (int i=0;i<fases.size();i++) System.out.println((i+1)+". "+fases.get(i).getNombre());
+            for (int i=0;i<fases.size();i++) entrada.getSalida().println((i+1)+". "+fases.get(i).getNombre());
             clubDeportivoSeneca.modelo.competencias.Fase fase = fases.get(indice("Fase", fases.size()));
             fase.agregarPartido(partido);
         }
         club.registrarPartidoCompetencia(partido);
-        System.out.println("Partido de competencia registrado.");
+        entrada.getSalida().println("Partido de competencia registrado.");
     }
 
     protected void registrarResultadoCompetencia() throws Exception {
         List<clubDeportivoSeneca.modelo.competencias.PartidoCompetencia> partidos = club.getPartidosCompetencia();
         if (partidos.isEmpty()) 
         	throw new IllegalStateException("No hay partidos de competencia.");
-        for (int i=0;i<partidos.size();i++) System.out.println((i+1)+". "+partidos.get(i).getFecha()+" | "+partidos.get(i).getEquipoLocal().getNombre()+" vs "+partidos.get(i).getInstitucionRival()+" | finalizado="+partidos.get(i).isFinalizado());
+        for (int i=0;i<partidos.size();i++) entrada.getSalida().println((i+1)+". "+partidos.get(i).getFecha()+" | "+partidos.get(i).getEquipoLocal().getNombre()+" vs "+partidos.get(i).getInstitucionRival()+" | finalizado="+partidos.get(i).isFinalizado());
         clubDeportivoSeneca.modelo.competencias.PartidoCompetencia p = partidos.get(indice("Número de partido", partidos.size()));
         p.registrarMarcador(entero("Marcador local: "), entero("Marcador visitante: "));
         p.finalizarPartido();
         if (p.getCircuito() instanceof TorneoCerros torneo) torneo.registrarResultado(p);
-        System.out.println("Resultado registrado y partido finalizado.");
+        entrada.getSalida().println("Resultado registrado y partido finalizado.");
     }
 
     protected void registrarResultadoIndividual() throws Exception {
@@ -120,20 +120,20 @@ public abstract class ConsolaBase {
         if (partidos.isEmpty()) throw new IllegalStateException("No hay partidos individuales.");
         for (int i = 0; i < partidos.size(); i++) {
             PartidoIndividual p = partidos.get(i);
-            System.out.println((i + 1) + ". " + p.getFecha() + " | " + p.getDisciplina().getNombre()
+            entrada.getSalida().println((i + 1) + ". " + p.getFecha() + " | " + p.getDisciplina().getNombre()
                     + " | " + (p.esDobles() ? "Dobles" : "Individual") + " | finalizado=" + p.isFinalizado());
         }
         PartidoIndividual p = partidos.get(indice("Número de partido", partidos.size()));
         if (p.isFinalizado()) throw new Exception("Este partido ya tiene resultado.");
         List<Jugador> jugadores = p.getParticipantes();
-        System.out.println("Elige un integrante del equipo ganador (1 o 3 = equipo A; 2 o 4 = equipo B):");
+        entrada.getSalida().println("Elige un integrante del equipo ganador (1 o 3 = equipo A; 2 o 4 = equipo B):");
         for (int i = 0; i < jugadores.size(); i++) {
-            System.out.println((i + 1) + ". " + jugadores.get(i).getLogin());
+            entrada.getSalida().println((i + 1) + ". " + jugadores.get(i).getLogin());
         }
         Jugador ganador = jugadores.get(indice("Ganador", jugadores.size()));
         List<clubDeportivoSeneca.modelo.individual.EstadisticaIndividual> datos = new ArrayList<>();
         for (Jugador jugador : jugadores) {
-            System.out.println("Estadísticas de " + jugador.getLogin());
+            entrada.getSalida().println("Estadísticas de " + jugador.getLogin());
             if (p.getDisciplina() instanceof TenisMesa) {
                 datos.add(new EstadisticaTMesa(jugador, entero("Sets: "), entero("Puntos: ")));
             } else {
@@ -154,7 +154,7 @@ public abstract class ConsolaBase {
             Ranking r2 = buscarOCrearRanking(jugadores.get(1), p.getDisciplina());
             p.actualizarRankings(r1, r2);
         }
-        System.out.println("Resultado registrado y ELO actualizado.");
+        entrada.getSalida().println("Resultado registrado y ELO actualizado.");
     }
 
     protected Ranking buscarOCrearRanking(Jugador jugador, DeporteIndividual disciplina) throws Exception {
@@ -177,11 +177,11 @@ public abstract class ConsolaBase {
         List<Turno> turnos = empleado.getTurnosSemanales();
         if(turnos.isEmpty()) 
         	throw new IllegalStateException("Este empleado no tiene turnos asignados.");
-        for(int i=0;i<turnos.size();i++) System.out.println((i+1)+". "+turnos.get(i).getFecha()+" "+turnos.get(i).getHoraInicio()+"-"+turnos.get(i).getHoraFin());
+        for(int i=0;i<turnos.size();i++) entrada.getSalida().println((i+1)+". "+turnos.get(i).getFecha()+" "+turnos.get(i).getHoraInicio()+"-"+turnos.get(i).getHoraFin());
         Turno actual = turnos.get(indice("Turno a cambiar",turnos.size()));
         SolicitudCambioTurno solicitud = empleado.solicitarCambioTurno(actual, fecha("Nueva fecha (AAAA-MM-DD): "), hora("Nueva hora inicio (HH:MM): "), hora("Nueva hora fin (HH:MM): "));
         club.getGestorTurnos().registrarSolicitud(solicitud);
-        System.out.println("Solicitud creada y pendiente de aprobación.");
+        entrada.getSalida().println("Solicitud creada y pendiente de aprobación.");
     }
 
     protected void crearEquipo() throws Exception {
@@ -190,7 +190,7 @@ public abstract class ConsolaBase {
         CategoriaEdad categoria = elegirCategoria();
         int cupo = entero("Cupo máximo: ");
         club.crearEquipo(nombre, deporte, categoria, cupo);
-        System.out.println("Equipo creado.");
+        entrada.getSalida().println("Equipo creado.");
     }
 
     protected void crearCompetencia(boolean ascun) throws Exception {
@@ -200,12 +200,12 @@ public abstract class ConsolaBase {
         int minimo = entero("Nómina mínima de jugadores: ");
         RequisitosInscripcionCircuito req = new RequisitosInscripcionCircuito(minimo, categoria);
         Circuito circuito = ascun ? new Ascun(nombre, organizador, temporada, deporte, categoria, req) : new TorneoCerros(nombre, organizador, temporada, deporte, categoria, req);
-        club.registrarCircuito(circuito); guardarSilencioso(); System.out.println("Competencia registrada.");
+        club.registrarCircuito(circuito); guardarSilencioso(); entrada.getSalida().println("Competencia registrada.");
         if (ascun && leer("¿Crear una fase inicial? (S/N): ").equalsIgnoreCase("S")) ((Ascun)circuito).crearFase(TipoFase.GRUPOS, leer("Nombre de la fase: "));
     }
 
     protected void crearInstalacion() throws Exception {
-        System.out.println("Tipo: 1. Cancha de tenis  2. Cancha de pádel  3. Mesa de tenis de mesa");
+        entrada.getSalida().println("Tipo: 1. Cancha de tenis  2. Cancha de pádel  3. Mesa de tenis de mesa");
         String tipo = leer("Opción: "); String id = leer("Identificador: "); DeporteIndividual d = elegirDisciplina(); Instalacion i;
         switch (tipo) {
             case "1": i = new CanchaTenis(id, d); break;
@@ -213,7 +213,7 @@ public abstract class ConsolaBase {
             case "3": i = new MesaTenisMesa(id, d, leer("¿Techada? (S/N): ").equalsIgnoreCase("S")); break;
             default: throw new IllegalArgumentException("Tipo de instalación no válido.");
         }
-        club.registrarInstalacion(i); System.out.println("Instalación registrada.");
+        club.registrarInstalacion(i); entrada.getSalida().println("Instalación registrada.");
     }
 
     protected void crearReserva() throws Exception {
@@ -222,7 +222,7 @@ public abstract class ConsolaBase {
         Modalidad modalidad = leer("Modalidad: 1. Sencillos  2. Dobles: ").equals("1") ? Modalidad.SENCILLOS : Modalidad.DOBLES;
         int cantidad = modalidad == Modalidad.SENCILLOS ? 2 : 4;
         Reserva reserva = club.crearReserva(jugador, instalacion, fecha, horario, cantidad, modalidad);
-        System.out.println("Reserva creada: " + reserva.getFecha() + " " + horario.getHoraInicio() + "-" + horario.getHoraFin());
+        entrada.getSalida().println("Reserva creada: " + reserva.getFecha() + " " + horario.getHoraInicio() + "-" + horario.getHoraFin());
     }
 
     protected void ventaTienda() throws Exception {
@@ -230,14 +230,14 @@ public abstract class ConsolaBase {
         boolean agregar = true;
         while (agregar) { Articulo a = elegirArticulo(); 
         int cantidad = entero("Cantidad: "); venta.agregarArticulo(a, cantidad, club.getInventarioArticulos()); agregar = leer("¿Agregar otro artículo? (S/N): ").equalsIgnoreCase("S"); }
-        venta.finalizar(club.getInventarioArticulos()); club.registrarVenta(venta); guardarSilencioso(); System.out.println("Venta finalizada. Total: $" + venta.getPrecioTotal());
+        venta.finalizar(club.getInventarioArticulos()); club.registrarVenta(venta); guardarSilencioso(); entrada.getSalida().println("Venta finalizada. Total: $" + venta.getPrecioTotal());
     }
 
     protected void ventaCafeteria() throws Exception {
         Comprador comprador = elegirComprador(); VentaCafeteria venta = new VentaCafeteria(LocalDate.now(), comprador);
         boolean seguir = true;
         while (seguir) {
-            System.out.println("Producto: 1. Bebida  2. Snack"); String tipo = leer("Opción: ");
+            entrada.getSalida().println("Producto: 1. Bebida  2. Snack"); String tipo = leer("Opción: ");
             if (tipo.equals("1")) { String nombre = leer("Nombre de bebida: "); int precio = entero("Precio: "); Temperatura t = leer("Temperatura: 1. Fría  2. Caliente: ").equals("2") ? Temperatura.CALIENTE : Temperatura.FRIA; venta.agregarBebida(new Bebida(nombre, precio, t), entero("Cantidad: ")); }
             else 
             	if (tipo.equals("2")) { Snack snack = new Snack(leer("Nombre del snack: "), entero("Precio: ")); if (leer("¿Tiene alérgenos? (S/N): ").equalsIgnoreCase("S")) snack.agregarAlergeno(new Alergeno(leer("Nombre del alérgeno: "))); venta.agregarSnack(snack, entero("Cantidad: ")); }
@@ -245,8 +245,8 @@ public abstract class ConsolaBase {
             	throw new IllegalArgumentException("Tipo de producto no válido.");
             seguir = leer("¿Agregar otro producto? (S/N): ").equalsIgnoreCase("S");
         }
-        if (!venta.getAlergenosAInformar().isEmpty()) System.out.println("Alérgenos que se deben informar: " + venta.getAlergenosAInformar());
-        venta.confirmarAlergenos(); venta.finalizar(); club.registrarVenta(venta); guardarSilencioso(); System.out.println("Venta finalizada. Total: $" + venta.getPrecioTotal());
+        if (!venta.getAlergenosAInformar().isEmpty()) entrada.getSalida().println("Alérgenos que se deben informar: " + venta.getAlergenosAInformar());
+        venta.confirmarAlergenos(); venta.finalizar(); club.registrarVenta(venta); guardarSilencioso(); entrada.getSalida().println("Venta finalizada. Total: $" + venta.getPrecioTotal());
     }
 
     protected Comprador elegirComprador() {
@@ -262,8 +262,8 @@ public abstract class ConsolaBase {
         List<Jugador> disponibles = club.consultarJugadoresActivos();
         if (disponibles.isEmpty()) 
         	throw new IllegalStateException("No hay jugadores activos.");
-        System.out.println("Escribe los logins de la nómina separados por coma.");
-        for (Jugador j : disponibles) System.out.println(j.getLogin() + " | " + j.getNombre());
+        entrada.getSalida().println("Escribe los logins de la nómina separados por coma.");
+        for (Jugador j : disponibles) entrada.getSalida().println(j.getLogin() + " | " + j.getNombre());
         String[] logins = leer("Logins: ").split(","); List<Jugador> resultado = new ArrayList<>();
         for (String login : logins) { Usuario u = club.consultarUsuario(login.trim()); 
         if (!(u instanceof Jugador)) 
@@ -274,34 +274,34 @@ public abstract class ConsolaBase {
     protected Circuito elegirCircuito() { 
     	if (club.getCircuitos().isEmpty()) 
     		throw new IllegalStateException("No hay competencias registradas."); List<Circuito> l=club.getCircuitos(); 
-    		for(int i=0;i<l.size();i++) System.out.println((i+1)+". "+l.get(i).getNombre()); 
+    		for(int i=0;i<l.size();i++) entrada.getSalida().println((i+1)+". "+l.get(i).getNombre()); 
     		return l.get(indice("Número de competencia",l.size())); }
     
     protected Equipo elegirEquipo() { 
     	if (club.getEquipos().isEmpty()) 
     		throw new IllegalStateException("No hay equipos registrados."); List<Equipo> l=club.getEquipos(); 
-    	for(int i=0;i<l.size();i++) System.out.println((i+1)+". "+l.get(i).getNombre()+" | "+l.get(i).getDeporte()+" | "+l.get(i).getCategoriaEdad()); 
+    	for(int i=0;i<l.size();i++) entrada.getSalida().println((i+1)+". "+l.get(i).getNombre()+" | "+l.get(i).getDeporte()+" | "+l.get(i).getCategoriaEdad()); 
     	return l.get(indice("Número de equipo",l.size())); }
     
     protected Jugador elegirJugador() { 
     	List<Jugador> l=club.consultarJugadoresActivos(); 
     	if(l.isEmpty()) 
     		throw new IllegalStateException("No hay jugadores activos."); 
-    	for(int i=0;i<l.size();i++) System.out.println((i+1)+". "+l.get(i).getLogin()+" | "+l.get(i).getNombre()); 
+    	for(int i=0;i<l.size();i++) entrada.getSalida().println((i+1)+". "+l.get(i).getLogin()+" | "+l.get(i).getNombre()); 
     	return l.get(indice("Número de jugador",l.size())); }
     
     protected Instalacion elegirInstalacion() { 
     	List<Instalacion> l=club.getInventarioInstalaciones().getInstalaciones(); 
     	if(l.isEmpty()) 
     		throw new IllegalStateException("No hay instalaciones. Registra una primero."); 
-    	for(int i=0;i<l.size();i++) System.out.println((i+1)+". "+l.get(i).getId()+" | "+l.get(i).getDisciplina().getNombre()); 
+    	for(int i=0;i<l.size();i++) entrada.getSalida().println((i+1)+". "+l.get(i).getId()+" | "+l.get(i).getDisciplina().getNombre()); 
     	return l.get(indice("Número de instalación",l.size())); }
     
     protected Entrenamiento elegirEntrenamiento() { 
     	List<Entrenamiento> l=club.getEntrenamientos(); 
     	if(l.isEmpty()) 
     		throw new IllegalStateException("No hay entrenamientos."); 
-    	for(int i=0;i<l.size();i++) System.out.println((i+1)+". "+l.get(i).getFecha()+" "+l.get(i).getHora()+" | "+l.get(i).getEntrenador().getLogin()); 
+    	for(int i=0;i<l.size();i++) entrada.getSalida().println((i+1)+". "+l.get(i).getFecha()+" "+l.get(i).getHora()+" | "+l.get(i).getEntrenador().getLogin()); 
     	return l.get(indice("Número de entrenamiento",l.size())); }
     
     protected Articulo elegirArticulo() { 
@@ -309,7 +309,7 @@ public abstract class ConsolaBase {
     		if(!articulos.contains(a)) articulos.add(a); })); 
     	if(articulos.isEmpty()) 
     		throw new IllegalStateException("No hay artículos. Registra uno primero."); 
-    	for(int i=0;i<articulos.size();i++) System.out.println((i+1)+". "+articulos.get(i).getNombre()+" | $"+articulos.get(i).getPrecio()); 
+    	for(int i=0;i<articulos.size();i++) entrada.getSalida().println((i+1)+". "+articulos.get(i).getNombre()+" | $"+articulos.get(i).getPrecio()); 
     	return articulos.get(indice("Número de artículo",articulos.size())); }
     
     protected List<Entrenador> entrenadores() { 
@@ -318,10 +318,10 @@ public abstract class ConsolaBase {
     		if(u instanceof Entrenador e) l.add(e); return l; }
     
     protected DeporteIndividual elegirDisciplina() throws Exception { 
-    	System.out.println("Disciplina: 1. Tenis  2. Pádel  3. Tenis de mesa"); switch(leer("Opción: ")) { case "1": return new Tenis("Tenis", 4); case "2": return new Padel("Pádel", 3); case "3": return new TenisMesa("Tenis de mesa", 6); default: throw new IllegalArgumentException("Disciplina no válida."); } }
+    	entrada.getSalida().println("Disciplina: 1. Tenis  2. Pádel  3. Tenis de mesa"); switch(leer("Opción: ")) { case "1": return new Tenis("Tenis", 4); case "2": return new Padel("Pádel", 3); case "3": return new TenisMesa("Tenis de mesa", 6); default: throw new IllegalArgumentException("Disciplina no válida."); } }
     
     protected DeporteDeConjunto elegirDeporteConjunto() throws Exception { 	
-    	System.out.println("Deporte: 1. Fútbol  2. Baloncesto  3. Voleibol"); 
+    	entrada.getSalida().println("Deporte: 1. Fútbol  2. Baloncesto  3. Voleibol"); 
     	switch(leer("Opción: ")) { 
     	case "1": return new Futbol("Fútbol", 7, true); 
     	case "2": return new Baloncesto("Baloncesto", 5, false); 
@@ -329,7 +329,7 @@ public abstract class ConsolaBase {
     	default: throw new IllegalArgumentException("Deporte no válido."); } }
     
     protected CategoriaEdad elegirCategoria() throws Exception { 
-    	System.out.println("Categoría: 1. Sub-13  2. Sub-15  3. Sub-17  4. Mayores"); 
+    	entrada.getSalida().println("Categoría: 1. Sub-13  2. Sub-15  3. Sub-17  4. Mayores"); 
     	switch(leer("Opción: ")) { 
     	case "1": return new CategoriaEdad("Sub-13",0,13); 
     	case "2": return new CategoriaEdad("Sub-15",14,15); 
@@ -338,7 +338,7 @@ public abstract class ConsolaBase {
     	default: throw new IllegalArgumentException("Categoría no válida."); } }
     
     protected NivelJugador elegirNivel() { 
-    	System.out.println("Nivel: 1. PRINCIPIANTE  2. INTERMEDIO  3. AVANZADO"); 
+    	entrada.getSalida().println("Nivel: 1. PRINCIPIANTE  2. INTERMEDIO  3. AVANZADO"); 
     	switch(leer("Opción: ")) { 
     	case "1": return NivelJugador.PRINCIPIANTE; 
     	case "2": return NivelJugador.INTERMEDIO; 
@@ -346,7 +346,7 @@ public abstract class ConsolaBase {
     	default: throw new IllegalArgumentException("Nivel no válido."); } }
     
     protected EstadoAsistencia elegirEstadoAsistencia() { 
-    	System.out.println("Estado: 1. ASISTIÓ  2. FALTÓ  3. LLEGÓ TARDE"); 
+    	entrada.getSalida().println("Estado: 1. ASISTIÓ  2. FALTÓ  3. LLEGÓ TARDE"); 
     	switch(leer("Opción: ")) { 
     	case "1": return EstadoAsistencia.ASISTIO; 
     	case "2": return EstadoAsistencia.FALTO; 
@@ -354,7 +354,7 @@ public abstract class ConsolaBase {
     	default: throw new IllegalArgumentException("Estado no válido."); } }
     
     protected TipoSugerencia elegirTipoSugerencia() { 
-    	System.out.println("Tipo: 1. Artículo  2. Snack"); 
+    	entrada.getSalida().println("Tipo: 1. Artículo  2. Snack"); 
     	return leer("Opción: ").equals("1") ? TipoSugerencia.ARTICULO : TipoSugerencia.SNACK; }
     
     protected int indice(String pregunta, int cantidad) { 
@@ -364,18 +364,18 @@ public abstract class ConsolaBase {
     	return n-1; }
     
     protected int indiceLista(String pregunta, List<String> nombres) { 
-    	for(int i=0;i<nombres.size();i++) System.out.println((i+1)+". "+nombres.get(i)); 
+    	for(int i=0;i<nombres.size();i++) entrada.getSalida().println((i+1)+". "+nombres.get(i)); 
     	return indice(pregunta,nombres.size()); }
     
     protected void mostrarReservas(List<Reserva> reservas) { 
-    	for(int i=0;i<reservas.size();i++) System.out.println((i+1)+". "+reservas.get(i)); }
+    	for(int i=0;i<reservas.size();i++) entrada.getSalida().println((i+1)+". "+reservas.get(i)); }
     
     protected void exigirAdmin() { 
     	if (!(usuarioActual instanceof Administrador)) 
     		throw new SecurityException("Esta operación requiere iniciar sesión como administrador."); }
     
     protected String leer(String mensaje) { 
-    	System.out.print(mensaje); 
+ 
     	return entrada.leer(mensaje); }
     
     protected int entero(String mensaje) { return entrada.entero(mensaje); }
@@ -389,6 +389,6 @@ public abstract class ConsolaBase {
     	catch(Exception e) { throw new IllegalStateException("No se pudieron guardar los datos: " + e.getMessage(), e); } }
     
     protected void error(Exception e) { 
-    	System.out.println("No se pudo completar la operación: " + e.getMessage()); }
+    	entrada.getSalida().println("No se pudo completar la operación: " + e.getMessage()); }
 
 }

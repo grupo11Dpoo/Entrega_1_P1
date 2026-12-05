@@ -11,7 +11,7 @@ import clubDeportivoSeneca.sistema.ClubDeportivoSeneca;
 public class AppGui {
 
     public static void main(String[] args) {
-        ArchivoPlano persistencia = new ArchivoPlano();
+        ArchivoPlano persistencia = args.length > 0 ? new ArchivoPlano(args[0]) : new ArchivoPlano();
         try {
             ClubDeportivoSeneca club = persistencia.cargar();
             if (club == null) {
